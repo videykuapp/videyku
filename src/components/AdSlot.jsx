@@ -38,7 +38,6 @@ export default function AdSlot() {
 
   return (
     <section className="ad-slot" aria-label="Iklan">
-      <span>IKLAN</span>
       <div
         ref={bannerRef}
         style={{
