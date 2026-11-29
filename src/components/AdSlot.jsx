@@ -1,60 +1,54 @@
-
 import { useEffect, useRef } from "react";
 
+const BANNER_KEY = "c3a28ada9838a77012500f299e25a383";
+const SOCIAL_BAR_SRC = "https://bauval.org/14/91428384c96c70b67a2120c63e4e0f89";
+
 export default function AdSlot() {
-  const nativeRef = useRef(null);
   const bannerRef = useRef(null);
 
   useEffect(() => {
-    const native = document.createElement("script");
-    native.async = true;
-    native.dataset.cfasync = "false";
-    native.src =
-      "https://bauval.org/21/2abaa3355c4ee685f5d2609135e26df4";
-
-    nativeRef.current?.appendChild(native);
+    window.atOptions = {
+      key: BANNER_KEY,
+      format: "iframe",
+      height: 50,
+      width: 320,
+      params: {},
+    };
 
     const banner = document.createElement("script");
-    banner.src =
-      "https://bauval.org/22/5af47b347d49b96c23da4abef0c3795e";
-
-    const options = document.createElement("script");
-    options.text =
-      "window.atOptions = " +
-      JSON.stringify({
-        key: "5af47b347d49b96c23da4abef0c3795e",
-        format: "iframe",
-        height: 50,
-        width: 320,
-        params: {},
-      }) +
-      ";";
-
-    bannerRef.current?.appendChild(options);
+    banner.dataset.cfasync = "false";
+    banner.async = true;
+    banner.src = `https://bauval.org/22/${BANNER_KEY}`;
     bannerRef.current?.appendChild(banner);
 
+    const socialBar = document.createElement("script");
+    socialBar.dataset.cfasync = "false";
+    socialBar.async = true;
+    socialBar.src = SOCIAL_BAR_SRC;
+    document.body.appendChild(socialBar);
+
     return () => {
-      native.remove();
-      options.remove();
       banner.remove();
+      socialBar.remove();
+      if (window.atOptions?.key === BANNER_KEY) {
+        delete window.atOptions;
+      }
     };
   }, []);
 
   return (
-    <div className="ad-slot">
-      <div ref={nativeRef}>
-        <div id="container-2abaa3355c4ee685f5d2609135e26df4" />
-      </div>
-
+    <section className="ad-slot" aria-label="Iklan">
+      <span>IKLAN</span>
       <div
         ref={bannerRef}
         style={{
           width: "100%",
+          minHeight: 50,
           display: "flex",
           justifyContent: "center",
-          margin: "16px auto",
+          alignItems: "center",
         }}
       />
-    </div>
+    </section>
   );
 }
