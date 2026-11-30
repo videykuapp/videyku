@@ -226,6 +226,8 @@ function VideoPage() {
         </video>
       </div>
 
+      <AdSlot/>
+
       <h1>{video.title}</h1>
 
       <div className="share">
@@ -247,7 +249,6 @@ function VideoPage() {
         </button>
       </div>
 
-      <AdSlot/>
     </main>
   );
 }
