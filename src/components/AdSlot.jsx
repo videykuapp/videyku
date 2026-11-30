@@ -1,11 +1,11 @@
 import { useEffect, useRef } from "react";
 
-const BANNER_KEY = "5af47b347d49b96c23da4abef0c3795e";
-const NATIVE_SRC = "https://bauval.org/21/2abaa3355c4ee685f5d2609135e26df4";
-const SOCIAL_BAR_SRC = "https://bauval.org/14/affd33ccffca55239b191f97be7c1b23";
+const BANNER_KEY = "c3a28ada9838a77012500f299e25a383";
+const NATIVE_ID = "e01dcffe8f8ffdb0268c9ce08dd4b73e";
 
 export default function AdSlot() {
   const bannerRef = useRef(null);
+  const nativeRef = useRef(null);
 
   useEffect(() => {
     window.atOptions = {
@@ -26,19 +26,16 @@ export default function AdSlot() {
     nativeBanner.async = true;
     nativeBanner.fetchPriority = "high";
     nativeBanner.dataset.cfasync = "false";
-    nativeBanner.src = NATIVE_SRC;
-    document.getElementById("container-2abaa3355c4ee685f5d2609135e26df4")?.appendChild(nativeBanner);
+    nativeBanner.src = `https://bauval.org/21/${NATIVE_ID}`;
 
-    const socialBar = document.createElement("script");
-    socialBar.dataset.cfasync = "false";
-    socialBar.async = true;
-    socialBar.src = SOCIAL_BAR_SRC;
-    document.body.appendChild(socialBar);
+    const nativeContainer = nativeRef.current;
+    if (nativeContainer?.parentNode) {
+      nativeContainer.parentNode.insertBefore(nativeBanner, nativeContainer);
+    }
 
     return () => {
       banner.remove();
       nativeBanner.remove();
-      socialBar.remove();
       if (window.atOptions?.key === BANNER_KEY) {
         delete window.atOptions;
       }
@@ -58,7 +55,8 @@ export default function AdSlot() {
         }}
       />
       <div
-        id="container-2abaa3355c4ee685f5d2609135e26df4"
+        ref={nativeRef}
+        id={`container-${NATIVE_ID}`}
         style={{ width: "100%", minHeight: 1 }}
       />
     </section>
