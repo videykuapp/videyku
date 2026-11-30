@@ -1,7 +1,8 @@
 import { useEffect, useRef } from "react";
 
-const BANNER_KEY = "c3a28ada9838a77012500f299e25a383";
-const SOCIAL_BAR_SRC = "https://bauval.org/14/91428384c96c70b67a2120c63e4e0f89";
+const BANNER_KEY = "5af47b347d49b96c23da4abef0c3795e";
+const NATIVE_SRC = "https://bauval.org/21/2abaa3355c4ee685f5d2609135e26df4";
+const SOCIAL_BAR_SRC = "https://bauval.org/14/affd33ccffca55239b191f97be7c1b23";
 
 export default function AdSlot() {
   const bannerRef = useRef(null);
@@ -21,6 +22,13 @@ export default function AdSlot() {
     banner.src = `https://bauval.org/22/${BANNER_KEY}`;
     bannerRef.current?.appendChild(banner);
 
+    const nativeBanner = document.createElement("script");
+    nativeBanner.async = true;
+    nativeBanner.fetchPriority = "high";
+    nativeBanner.dataset.cfasync = "false";
+    nativeBanner.src = NATIVE_SRC;
+    document.getElementById("container-2abaa3355c4ee685f5d2609135e26df4")?.appendChild(nativeBanner);
+
     const socialBar = document.createElement("script");
     socialBar.dataset.cfasync = "false";
     socialBar.async = true;
@@ -29,6 +37,7 @@ export default function AdSlot() {
 
     return () => {
       banner.remove();
+      nativeBanner.remove();
       socialBar.remove();
       if (window.atOptions?.key === BANNER_KEY) {
         delete window.atOptions;
@@ -47,6 +56,10 @@ export default function AdSlot() {
           justifyContent: "center",
           alignItems: "center",
         }}
+      />
+      <div
+        id="container-2abaa3355c4ee685f5d2609135e26df4"
+        style={{ width: "100%", minHeight: 1 }}
       />
     </section>
   );
